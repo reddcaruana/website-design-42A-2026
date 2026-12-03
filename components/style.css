@@ -1,3 +1,31 @@
+:root {
+    scroll-behavior: smooth;
+}
+
+/****************** ANIMATION KEYFRAMES ******************/
+
+@keyframes lighten-navbar {
+    from {
+        background-color: #12191f;
+        box-shadow: 0 1px 1px #ffffff00;
+    }
+    to {
+        background-color: #202b35;
+        box-shadow: 0 1px 1px #ffffff40;
+    }
+}
+
+@keyframes shrink-brand {
+    from {
+        scale: 1;
+    }
+    to {
+        scale: 0.75;
+    }
+}
+
+/****************** ELEMENTS ******************/
+
 /* This block targets ALL elements inside a website */
 * {
     box-sizing: border-box;
@@ -14,9 +42,6 @@ body {
 
     font-family: Arial, sans-serif;
     line-height: 1.6;
-
-    padding: 1rem;
-    /* rem - root font size (16px by default) */
 }
 
 a {
@@ -33,7 +58,7 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 1rem;
 }
 
-ul {
+ul, ol {
     padding-left: 1rem;
 }
 
@@ -54,6 +79,14 @@ ul {
     border-radius: 0.25rem;
     overflow: hidden;
     /* removes the parts that SHOULD NOT fit */
+}
+
+.fill-page {
+    min-height: 65vh;
+    /* vh - a percentage of the Viewport Height */
+
+    padding-block: 3rem;
+    border-bottom: 1px solid #718493;
 }
 
 /****************** CARDS ******************/
@@ -149,4 +182,115 @@ ul {
     /* move up by 4px */
 
     box-shadow: 0 5px 12px #ffffff40;
+}
+
+/****************** NAVIGATION ******************/
+
+.navbar {
+    background-color: #202b35;
+    box-shadow: 0 1px 1px #ffffff40;
+}
+
+.navbar.sticky {
+    position: sticky;
+    top: 0;
+}
+
+.navbar.animated {
+    animation: lighten-navbar 1ms linear both;
+    /* name duration style direction */
+
+    animation-timeline: scroll();
+    animation-range: 0 500px;
+}
+
+.nav-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 0.5rem;
+    min-height: 4rem;
+}
+
+.navbar .brand {
+    color: inherit;
+    font-size: 1.75rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar.animated .brand {
+    transform-origin: left center;
+    animation: shrink-brand 1ms linear both;
+    animation-timeline: scroll();
+    animation-range: 0 500px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/****************** CAROUSEL ******************/
+
+.carousel {
+    display: flex;
+    overflow-x: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+}
+
+.slide {
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: 100%;
+
+    padding: 1.5rem;
+    color: #12191f;
+    background-color: #e8edf2;
+
+    height: 20rem;
+
+    scroll-snap-align: start;
+}
+
+#acoustic {
+    background-color: #ffad7c;
+}
+
+#electronic {
+    background-color: #5d64d4;
+}
+
+#jazz {
+    background-color: #a8436a;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+
+    /* changes style based on the URL */
+    scroll-target-group: auto;
+}
+
+.dots a {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 100%;
+    background-color: #8ed8f8;
+}
+
+.dots a:hover {
+    background-color: #bdeaff;
+}
+
+/* when the URL matches the dot */
+.dots a:target-current {
+    background-color: transparent;
+    border: 2px solid #bdeaff;
 }
