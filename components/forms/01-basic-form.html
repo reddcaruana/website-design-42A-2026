@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tells this file where the base URL is -->
+    <base href="/components/">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Forms 01: Basic Form</title>
+</head>
+<body>
+    
+    <main class="container">
+
+        <h1>
+            <a href="index.html">Components</a>
+            / Basic Form
+        </h1>
+
+        <!--
+            A form sends information to another page
+            which we specify in action=""
+
+            The method should be "get" (url) or
+            "post" (request body)
+        -->
+        <form action="https://google.com/search" method="get">
+
+            <!--
+                Inputs come in different types;
+                for a google search, we use "search"
+                with a name of "q" for query.
+            -->
+            <input type="search" name="q">
+            <button type="submit">Search Google</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

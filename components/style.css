@@ -294,3 +294,75 @@ ul, ol {
     background-color: transparent;
     border: 2px solid #bdeaff;
 }
+
+/****************** FORM ******************/
+
+.form {
+    padding: 1rem;
+    max-width: 30rem;
+    margin-inline: auto;
+}
+
+input, select,
+textarea, button {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid #718493;
+    border-radius: 4px;
+}
+
+input, select, textarea {
+    width: 100%;
+}
+
+textarea {
+    resize: none;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.2rem;
+}
+
+.field {
+    margin-bottom: 1rem;
+}
+
+button {
+    background-color: #202b35;
+    color: #e8edf2;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #12191f;
+}
+
+button[type="submit"] {
+    background-color: #bdeaff;
+    color: #12191f;
+}
+
+.buttons {
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+}
+
+.error {
+    display: none;
+    background-color: #3b1c22;
+    color: #fca5a5;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+:user-invalid {
+    border-color: #f87171;
+    background-color: #fca5a5;
+}
+
+:user-invalid + .error {
+    display: block;
+}

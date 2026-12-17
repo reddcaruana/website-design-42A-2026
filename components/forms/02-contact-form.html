@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tells this file where the base URL is -->
+    <base href="/components/">
+    <link rel="stylesheet" href="style.css">
+
+    <title>Forms 02: Contact Form</title>
+</head>
+<body>
+    
+    <main class="container">
+
+        <h1>
+            <a href="index.html">Components</a>
+            / Contact Form
+        </h1>
+
+        <!--
+            A form sends information to another page
+            which we specify in action=""
+
+            The method should be "get" (url) or
+            "post" (request body)
+        -->
+        <form action="mailto:support@example.com"
+                method="post"
+                enctype="text/plain"
+                class="form card rounded">
+
+            <h2>Customer Care</h2>
+
+            <div class="field">
+                <label for="name">Name:</label>
+                <input type="text"
+                        name="name"
+                        id="name"
+                        placeholder="Phil McKracken">
+            </div>
+
+            <div class="field">
+                <label for="email">Email:</label>
+                <input type="email"
+                        name="email"
+                        id="email"
+                        placeholder="you@email.com">
+            </div>
+
+            <div class="field">
+                <label for="topic">What do you need help with?</label>
+                <select name="topic" id="topic">
+                    <option value="" disabled selected>Choose a topic</option>
+                    <option value="delivery">Delivery</option>
+                    <option value="refund">Refund</option>
+                    <option value="payment">Payment</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="message">Message (at least 10 characters)</label>
+                <textarea name="message"
+                            id="message"
+                            placeholder="Your message here."></textarea>
+            </div>
+
+            <div class="buttons">
+                <button type="reset">Reset form</button>
+                <button type="submit">Open email app</button>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
